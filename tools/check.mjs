@@ -8,12 +8,11 @@ const failures = [];
 const fail = (check, msg) => failures.push(`[${check}] ${msg}`);
 const read = (p) => readFileSync(join(root, p), "utf8");
 
-const pages = ["en/index.html", "en/privacy.html", "sr/index.html", "sr/privacy.html"];
-const htmlFiles = ["index.html", "404.html", ...pages];
+const pages = ["index.html", "privacy.html", "sr/index.html", "sr/privacy.html"];
+const htmlFiles = ["404.html", ...pages];
 const required = [
   ...htmlFiles,
   "assets/style.css",
-  "assets/lang.js",
   "assets/favicon.svg",
   ".nojekyll",
 ];
@@ -40,23 +39,22 @@ for (const f of htmlFiles.filter(present)) {
   }
 }
 
-// per-page checks
-const counterpart = (f) => (f.startsWith("en/") ? f.replace("en/", "sr/") : f.replace("sr/", "en/"));
+// per-page checks (English at the site root, Serbian under sr/)
 for (const f of pages.filter(present)) {
   const html = read(f);
-  const lang = f.startsWith("en/") ? "en" : "sr";
-  const other = lang === "en" ? "sr" : "en";
-  const name = f.split("/")[1];
+  const isSr = f.startsWith("sr/");
+  const lang = isSr ? "sr" : "en";
+  const other = isSr ? "en" : "sr";
+  const name = f.split("/").pop();
+  const otherHref = isSr ? `../${name}` : `sr/${name}`;
 
   if (!new RegExp(`<html[^>]*\\blang="${lang}"`).test(html)) fail("lang-attr", `${f}: expected <html lang="${lang}">`);
 
-  const alt = new RegExp(`<link[^>]*rel="alternate"[^>]*hreflang="${other}"[^>]*href="\\.\\./${other}/${name}"`).test(html) ||
-    new RegExp(`<link[^>]*hreflang="${other}"[^>]*href="\\.\\./${other}/${name}"[^>]*rel="alternate"`).test(html);
-  if (!alt) fail("hreflang", `${f}: missing alternate hreflang="${other}" to ../${other}/${name}`);
+  const alt = new RegExp(`<link[^>]*rel="alternate"[^>]*hreflang="${other}"[^>]*href="${otherHref.replace(/\./g, "\\.")}"`).test(html);
+  if (!alt) fail("hreflang", `${f}: missing alternate hreflang="${other}" to ${otherHref}`);
 
   const sw = html.match(/<a[^>]*data-lang-switch[^>]*>/);
-  if (!sw || !sw[0].includes(`href="../${other}/${name}"`)) fail("switcher", `${f}: data-lang-switch must link to ../${other}/${name}`);
-  if (counterpart(f) !== `${other}/${name}`) fail("switcher", `${f}: internal counterpart mismatch`);
+  if (!sw || !sw[0].includes(`href="${otherHref}"`)) fail("switcher", `${f}: data-lang-switch must link to ${otherHref}`);
 
   for (const needle of ["112295185", "66006999", "Kneza Miloša 43", "nemanja.vicovic@gmail.com"])
     if (!html.includes(needle)) fail("business-details", `${f}: missing "${needle}"`);
@@ -72,7 +70,7 @@ for (const f of htmlFiles.filter(present)) {
 const scan = (dir) =>
   readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => {
     const p = dir ? `${dir}/${e.name}` : e.name;
-    if (e.isDirectory()) return ["assets", "en", "sr"].includes(e.name) || dir ? scan(p) : [];
+    if (e.isDirectory()) return ["assets", "sr"].includes(e.name) || dir ? scan(p) : [];
     return /\.(html|css|js|svg)$/.test(e.name) ? [p] : [];
   });
 // Names live in a git-ignored local file so the public repo never lists clients.

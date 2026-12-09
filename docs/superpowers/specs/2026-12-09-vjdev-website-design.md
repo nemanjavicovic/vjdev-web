@@ -27,7 +27,7 @@ A small bilingual (Serbian/English) business site for **Nemanja Vićović PR VJD
 - Git: Claude makes no commits or pushes. The user does these.
 
 ## Approaches considered
-- **A. Plain HTML, one folder per language (chosen).** `/en/` and `/sr/`, no build. Text is duplicated per language, which is cheap for two pages.
+- **A. Plain static HTML, one set of pages per language (chosen).** No build. Text is duplicated per language, which is cheap for two pages.
 - B. Astro with i18n routing: single translation source, but needs Node and a build for a two-page site.
 - C. One page with a JS toggle: one URL, so no per-language privacy URL and weak SEO. Rejected.
 
@@ -36,19 +36,18 @@ A small bilingual (Serbian/English) business site for **Nemanja Vićović PR VJD
 
 **Structure**
 ```
-/index.html        language redirect (browser language, remembered choice)
-/en/index.html     home, English
-/en/privacy.html   privacy policy, English
+/index.html        home, English (default)
+/privacy.html      privacy policy, English
 /sr/index.html     home, Serbian
 /sr/privacy.html   privacy policy, Serbian
-/assets/           one CSS file, tiny JS, wordmark/favicon
+/assets/           one CSS file, favicon
 ```
 
 **Home page sections:** hero, services (software consulting), products ("coming soon", first app on Google Play), about, contact, footer.
 
 **Footer and contact:** legal name, address (Kneza Miloša 43, 32102 Čačak), PIB 112295185, MB 66006999, contact email. The email is still to confirm. The public registry lists nemanja.vicovic@gmail.com, but a dedicated address would be better.
 
-**Language:** a visible EN/SR switcher links between the matching pages. A script (about 10 lines) sends first-time visitors to the right folder from the browser language and stores the choice in localStorage. `hreflang` links and `<html lang>` are set on each page.
+**Language:** English is the default at the site root. A visible EN/SR switcher links between the matching pages. There is no automatic redirect by browser language (changed on the user's request, 2026-12-09; it also keeps the English privacy URL stable for Play). `hreflang` links and `<html lang>` are set on each page.
 
 **Privacy page:** one template with a section per app, with a placeholder section for the first app. It covers what data the app collects (to fill in per app), contact, and a last-updated date. Play also wants account/data-deletion information if the app has accounts.
 

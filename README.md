@@ -1,11 +1,11 @@
 # vjdev-web
 
-Business website for **Nemanja Vićović PR VJDEV** (Čačak, Serbia). Static HTML/CSS, bilingual (English `/en/`, Serbian `/sr/`), no build step.
+Business website for **Nemanja Vićović PR VJDEV** (Čačak, Serbia). Static HTML/CSS, bilingual: English is the default at the site root, Serbian is under `/sr/`. No build step.
 
 ## Structure
-- `index.html`: redirects first-time visitors to `en/` or `sr/` by browser language and remembers the choice.
-- `en/`, `sr/`: home and privacy pages, mirrored one to one.
-- `assets/`: `style.css`, `lang.js`, `favicon.svg`.
+- `index.html`, `privacy.html`: English home and privacy pages (the default).
+- `sr/index.html`, `sr/privacy.html`: Serbian pages, mirrored one to one. The EN/SR link in the header switches between them.
+- `assets/`: `style.css`, `favicon.svg`.
 - `tools/check.mjs`: verification script.
 
 ## Check before pushing
@@ -15,7 +15,7 @@ node tools/check.mjs
 It verifies required files, relative links, language attributes and alternates, the language switcher, business details, and that no blocked client names appear (names are listed one per line in a git-ignored `tools/.blocked-names`).
 
 ## Editing
-Every text change is made twice, once in `en/` and once in `sr/`. Keep the two folders in step. The privacy page has a placeholder section per app; copy it for each new app.
+Every text change is made twice, once in the root pages and once in `sr/`. Keep the two in step. The privacy page has a placeholder section per app; copy it for each new app.
 
 ## Deploy (GitHub Pages)
 1. Make the repo public (free Pages needs this). Keep contracts and client documents out of it.
