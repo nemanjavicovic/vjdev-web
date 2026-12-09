@@ -1,0 +1,73 @@
+:root {
+  --bg: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #0369a1;
+  --card: #f1f5f9;
+  --border: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --card: #131c31;
+    --border: #1e293b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+.choose { padding-top: 4rem; text-align: center; }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .container {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.wordmark { font-weight: 800; letter-spacing: .08em; font-size: 1.25rem; color: var(--fg); text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.site-header nav a { text-decoration: none; color: var(--muted); }
+.site-header nav a:hover { color: var(--accent); }
+.lang-switch {
+  border: 1px solid var(--border); border-radius: 999px; padding: .15rem .7rem;
+  font-weight: 600; color: var(--accent) !important;
+}
+
+.hero { padding: 5rem 0 3rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 18ch; }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 52ch; }
+
+.section { padding: 2.5rem 0; }
+.section h2 { font-size: 1.6rem; }
+.section p { max-width: 65ch; color: var(--muted); }
+
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+.card h3 { font-size: 1.1rem; }
+.card p { margin: 0; }
+
+.prose { padding: 3rem 0; }
+.prose h1 { font-size: 2rem; }
+.prose h2 { margin-top: 2rem; font-size: 1.3rem; }
+.prose p, .prose li { max-width: 70ch; color: var(--muted); }
+.prose .placeholder { border: 1px dashed var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.site-footer { border-top: 1px solid var(--border); margin-top: 3rem; padding: 2rem 0; color: var(--muted); font-size: .9rem; }
+.site-footer p { margin: .15rem 0; }
+.site-footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 3rem; }
+}
